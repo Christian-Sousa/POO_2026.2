@@ -80,7 +80,7 @@ class Guerreiro extends Jogador{
         this._ataqueBonus = Jogador.normalizarPositivo(ataqueBonus); 
     }
 
-    get ataqueBonus(): number {
+    get ataqueBonus(): number { 
     return this._ataqueBonus;
     }
 
