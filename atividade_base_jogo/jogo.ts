@@ -32,7 +32,7 @@ class Jogador {
     }
 
     atacar(adversario:Jogador):void {
-        adversario.receberDano(this.forcaAtaque)
+        adversario.receberDano(this.forcaAtaque);
     }
 
     receberDano(dano: number): void {
@@ -42,7 +42,7 @@ class Jogador {
 
     estaVivo() : boolean{
         if (this.vida>0){
-            return true
+            return true;
         }
         return false;
     }
@@ -69,19 +69,20 @@ class Jogador {
     }
 
     resumo(): string {
-    return `ID: ${this.id} | Nome: ${this.nome} | Vida: ${this.vida} | Ataque: ${this.forcaAtaque}`;
+        return `ID: ${this.id} | Nome: ${this.nome} | Vida: ${this.vida} | Ataque: ${this.forcaAtaque}`;
     }
 }
 
 class Guerreiro extends Jogador{
     private _ataqueBonus : number;
+
     constructor(id:number, nome:string, vida:number, forcaAtaque: number, ataqueBonus:number){
         super(id, nome, vida, forcaAtaque);
         this._ataqueBonus = Jogador.normalizarPositivo(ataqueBonus); 
     }
 
     get ataqueBonus(): number { 
-    return this._ataqueBonus;
+        return this._ataqueBonus;
     }
 
     set ataqueBonus(valor : number){
@@ -124,7 +125,7 @@ class Mago extends Jogador{
             alvo.receberDano(this.forcaAtaque*2)
             this._mana -= 10;
         }else{
-        super.atacar(alvo);
+            super.atacar(alvo);
         }
     }
 
@@ -179,7 +180,7 @@ class Jogo{
 
     recuperarMana(id: number, valor: number): void {
         if (valor <= 0) return;
-        const jogadorConsultado = this.consultar(id)
+        const jogadorConsultado = this.consultar(id);
         if(!jogadorConsultado) return;
         if(jogadorConsultado instanceof Mago){
             jogadorConsultado.mana = Jogador.normalizarLimite(jogadorConsultado.mana + valor);
@@ -252,7 +253,7 @@ console.log(vivos.length > 0 ? vivos.map(j => j.resumo()).join("\n") : "Nenhum j
 
 const jogadorMaisForte = jogo.consultarMaisForte();
 console.log("\n--- Jogador Mais Forte ---");
-console.log(jogadorMaisForte?.resumo())
+console.log(jogadorMaisForte?.resumo());
 
 let guerreiro2 = new Guerreiro(2, "Spike", 100, 20, 10);
 console.log('\n',jogo.incluir(guerreiro2));
